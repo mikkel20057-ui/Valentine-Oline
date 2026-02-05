@@ -1,52 +1,125 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-    <meta charset="UTF-8">
-    <title>Vil du på valentines date med mig? 💕</title>
-    <style>
-        body {
-            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-            font-family: Arial, sans-serif;
-            text-align: center;
-            color: #fff;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .box {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        h1 {
-            font-size: 2.5em;
-        }
-        button {
-            font-size: 1.2em;
-            padding: 15px 30px;
-            margin: 10px;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-        }
-        .yes {
-            background: #ff4b5c;
-            color: white;
-        }
-        .no {
-            background: #fff;
-            color: #ff4b5c;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Oline 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    max-width: 400px;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+img {
+    width: 100%;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+button {
+    font-size: 1.3em;
+    padding: 15px 30px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff2e63;
+    color: white;
+}
+
+#no {
+    position: absolute;
+    background: white;
+    color: #ff2e63;
+}
+
+/* Hjerter */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 24px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
 </head>
+
 <body>
-    <div class="box">
-        <h1>Vil du på valentines date med mig? 💕</h1>
-        <p>Jeg har en overraskelse klar 😘</p>
-        <button class="yes" onclick="alert('JAAAA! ❤️ Jeg glæder mig!')">JA 😍</button>
-        <button class="no" onclick="alert('Øv… men jeg spørger igen 😏')">Nej 🙈</button>
-    </div>
+
+<div class="card" id="card">
+    <h1>Oline 💕</h1>
+    <p>Vil du på valentines date med mig?</p>
+
+    <!-- ERSTAT LINKET MED JERES BILLEDE -->
+    <img src="INDSÆT_BILLEDE_LINK_HER" alt="Os ❤️">
+
+    <button id="yes">JA 😍</button>
+</div>
+
+<button id="no">Nej 🙈</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+// Gør nej-knappen umulig 😏
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+// Når hun siger JA 💖
+yesBtn.addEventListener("click", () => {
+    document.getElementById("card").innerHTML = `
+        <h1>JAAAAA ❤️</h1>
+        <p>Jeg glæder mig så meget til vores date, Oline 💕</p>
+    `;
+
+    // Åbn sangen
+    window.open(
+      "https://open.spotify.com/search/L.O.C.%20Du%20G%C3%B8r%20Mig",
+      "_blank"
+    );
+
+    // Hjerter
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 200);
+});
+</script>
+
 </body>
 </html>
